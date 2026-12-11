@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestión Tributaria Inteligente | Demo Académica Make + IA</title>
+  <meta name="description" content="Plataforma de demostración académica para presentar dos automatizaciones tributarias realizadas en Make con análisis mediante Inteligencia Artificial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de navegación superior -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Inicio">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Gestión Tributaria Inteligente</span>
+          <span class="brand-sub">Demostración Académica · Make &amp; IA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#panel" class="nav-link active">Panel Principal</a>
+        <a href="#automatizaciones" class="nav-link">Flujos Make</a>
+        <a href="#contribuyentes" class="nav-link">Contribuyentes</a>
+        <a href="#analisis-ia" class="nav-link">Análisis IA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline-light btn-sm" id="btnMakeConfig" title="Configurar integración opcional con Make">
+          <span class="status-dot" id="makeStatusDot"></span>
+          <span id="makeModeLabel">Modo Demo Make</span>
+        </button>
+        <button type="button" class="hamburger" id="btnMenuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Académico -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Plataforma de Demostración Académica</span>
+          </div>
+          <h1>Sistema de Gestión Tributaria Inteligente</h1>
+          <p class="hero-lead">
+            Control centralizado de obligaciones tributarias (<strong>RCV</strong>, <strong>Formulario 200 IVA</strong> y <strong>Formulario 400 IT</strong>) potenciado por dos automatizaciones en <strong>Make</strong> e inteligencia artificial para priorización preventiva.
+          </p>
+          <div class="hero-cta">
+            <a href="#analisis-ia" class="btn btn-sky">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+                <path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/>
+              </svg>
+              Probar Análisis IA
+            </a>
+            <a href="#automatizaciones" class="btn btn-glass">
+              Ver Automatizaciones Make
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-summary-card">
+          <div class="summary-header">
+            <span class="summary-tag">Periodo Fiscal Activo</span>
+            <span class="summary-date" id="currentPeriodLabel">Diciembre 2026</span>
+          </div>
+          <div class="summary-metrics">
+            <div class="summary-metric">
+              <span class="metric-label">Escenario 1 (Make)</span>
+              <span class="metric-value">Monitoreo &amp; Alertas</span>
+            </div>
+            <div class="summary-metric">
+              <span class="metric-label">Escenario 2 (Make + IA)</span>
+              <span class="metric-value">Clasificación de Riesgo</span>
+            </div>
+          </div>
+          <div class="summary-footer">
+            <span>Normativa referencial SIN: Vencimiento según último dígito del NIT (día 13 al 22).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. PANEL PRINCIPAL -->
+    <section class="section" id="panel">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Resumen Ejecutivo</span>
+            <h2>Panel Principal de Indicadores</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnSimulateSync">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            Sincronizar Indicadores
+          </button>
+        </div>
+
+        <!-- Tarjetas KPI -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-icon-navy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-label">Contribuyentes Activos</span>
+              <strong class="kpi-value" id="kpiTotalTaxpayers">0</strong>
+              <span class="kpi-meta" id="kpiRegimesMeta">Cartera monitoreada en Make</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-icon-amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-label">Obligaciones Pendientes</span>
+              <strong class="kpi-value" id="kpiPendingObligations">0</strong>
+              <span class="kpi-meta" id="kpiPendingMeta">RCV, F-200 IVA y F-400 IT</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-icon-sky">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-label">Índice de Cumplimiento</span>
+              <strong class="kpi-value" id="kpiComplianceRate">0%</strong>
+              <div class="mini-progress">
+                <div class="mini-progress-bar" id="kpiComplianceBar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-icon-danger">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-label">Prioridad Alta / Críticos</span>
+              <strong class="kpi-value" id="kpiHighPriority">0</strong>
+              <span class="kpi-meta" id="kpiAlertsMeta">Requieren atención inmediata</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Gráficos de resumen -->
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Estado por Obligación Tributaria</h3>
+              <span class="badge badge-sky">Tiempo Real</span>
+            </div>
+            <div class="obligation-bars" id="obligationBars">
+              <!-- Renderizado dinámicamente por JS -->
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Distribución de Prioridad (Riesgo)</h3>
+              <span class="badge badge-navy">Criterio IA</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrapper" id="priorityDonutWrapper">
+                <!-- SVG Donut generado por JS -->
+              </div>
+              <ul class="donut-legend" id="priorityLegend">
+                <!-- Leyenda generada por JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DEMOSTRACIÓN DE LAS 2 AUTOMATIZACIONES EN MAKE -->
+    <section class="section section-alt" id="automatizaciones">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Arquitectura de Procesos</span>
+            <h2>Automatizaciones Implementadas en Make</h2>
+          </div>
+          <span class="header-note">Haga clic en ejecutar para simular cada escenario durante la exposición</span>
+        </div>
+
+        <div class="flows-grid">
+          <!-- Automatización 1 -->
+          <article class="card flow-card">
+            <div class="flow-top">
+              <div>
+                <span class="flow-badge">Automatización 1</span>
+                <h3>Monitoreo de Vencimientos y Alertas Preventivas</h3>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnRunFlow1">
+                Ejecutar Flujo 1
+              </button>
+            </div>
+            <p class="flow-desc">
+              Verifica diariamente las fechas límite según el último dígito del NIT, detecta obligaciones pendientes (RCV, F-200 IVA, F-400 IT) y envía recordatorios automáticos antes del vencimiento.
+            </p>
+            <div class="pipeline" aria-label="Módulos del flujo 1 en Make">
+              <div class="node">
+                <span class="node-step">1</span>
+                <strong>Programador</strong>
+                <small>Cada 24h</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node">
+                <span class="node-step">2</span>
+                <strong>Base Datos</strong>
+                <small>Lee NIT &amp; Fechas</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node">
+                <span class="node-step">3</span>
+                <strong>Router Make</strong>
+                <small>Filtra Pendientes</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node node-accent">
+                <span class="node-step">4</span>
+                <strong>Alerta</strong>
+                <small>Correo / WhatsApp</small>
+              </div>
+            </div>
+            <div class="flow-console" id="flow1Console" aria-live="polite">
+              <span class="console-muted">Listo para simular ejecución del Escenario 1...</span>
+            </div>
+          </article>
+
+          <!-- Automatización 2 -->
+          <article class="card flow-card">
+            <div class="flow-top">
+              <div>
+                <span class="flow-badge flow-badge-sky">Automatización 2</span>
+                <h3>Clasificación y Análisis Tributario con IA</h3>
+              </div>
+              <a href="#analisis-ia" class="btn btn-sky btn-sm" id="btnGoFlow2">
+                Probar Flujo 2
+              </a>
+            </div>
+            <p class="flow-desc">
+              Recibe los datos del contribuyente mediante Webhook, procesa inconsistencias y plazos con un modelo de Inteligencia Artificial y devuelve la prioridad (ALTA, MEDIA, BAJA), observaciones y recomendaciones.
+            </p>
+            <div class="pipeline" aria-label="Módulos del flujo 2 en Make">
+              <div class="node">
+                <span class="node-step">1</span>
+                <strong>Webhook</strong>
+                <small>Datos Fiscales</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node node-accent">
+                <span class="node-step">2</span>
+                <strong>Módulo IA</strong>
+                <small>Evalúa Riesgo</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node">
+                <span class="node-step">3</span>
+                <strong>JSON Parser</strong>
+                <small>ALTA / MEDIA / BAJA</small>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="node">
+                <span class="node-step">4</span>
+                <strong>Respuesta</strong>
+                <small>Panel &amp; Registro</small>
+              </div>
+            </div>
+            <div class="flow-console" id="flow2Console" aria-live="polite">
+              <span class="console-muted">Conectado con la sección de Análisis Tributario con IA...</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABLA DE CONTRIBUYENTES -->
+    <section class="section" id="contribuyentes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Control Operativo</span>
+            <h2>Tabla de Contribuyentes y Obligaciones</h2>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnAddTaxpayer">
+            + Agregar Contribuyente
+          </button>
+        </div>
+
+        <!-- Barra de herramientas y filtros -->
+        <div class="card toolbar-card">
+          <div class="toolbar-grid">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Buscar por NIT o Razón Social..." aria-label="Buscar contribuyente" />
+            </div>
+
+            <div class="filter-group">
+              <label for="filterPriority">Prioridad</label>
+              <select id="filterPriority">
+                <option value="TODAS">Todas</option>
+                <option value="ALTA">ALTA</option>
+                <option value="MEDIA">MEDIA</option>
+                <option value="BAJA">BAJA</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterStatus">Estado General</label>
+              <select id="filterStatus">
+                <option value="TODOS">Todos</option>
+                <option value="PENDIENTES">Con Pendientes / Vencidos</option>
+                <option value="AL_DIA">Al Día (Todo Presentado)</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetFilters">
+              Limpiar Filtros
+            </button>
+          </div>
+          <p class="toolbar-tip">
+            <strong>Tip interactivo:</strong> Puede hacer clic en cualquier estado (RCV, F-200 IVA o F-400 IT) para cambiarlo en vivo y ver cómo se actualizan los indicadores del panel, o enviar un contribuyente directamente al analizador de IA.
+          </p>
+        </div>
+
+        <!-- Tabla responsiva -->
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="tax-table" id="taxpayerTable">
+              <thead>
+                <tr>
+                  <th>NIT / Contribuyente</th>
+                  <th>Vencimiento</th>
+                  <th>RCV</th>
+                  <th>Formulario 200 (IVA)</th>
+                  <th>Formulario 400 (IT)</th>
+                  <th>Prioridad</th>
+                  <th class="text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="taxpayerTableBody">
+                <!-- Filas renderizadas dinámicamente por JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="emptyTableState">
+            <p>No se encontraron contribuyentes con los filtros seleccionados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE ANÁLISIS TRIBUTARIO CON IA -->
+    <section class="section section-alt" id="analisis-ia">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Escenario 2 · Make + Inteligencia Artificial</span>
+            <h2>Análisis Tributario Inteligente</h2>
+          </div>
+          <div class="presets-bar" aria-label="Casos de demostración rápida">
+            <span class="presets-label">Ejemplos rápidos:</span>
+            <button type="button" class="chip-btn chip-danger" data-preset="alto">Riesgo Alto</button>
+            <button type="button" class="chip-btn chip-amber" data-preset="medio">Riesgo Medio</button>
+            <button type="button" class="chip-btn chip-sky" data-preset="bajo">Riesgo Bajo</button>
+          </div>
+        </div>
+
+        <div class="ai-layout">
+          <!-- Formulario de entrada -->
+          <div class="card ai-form-card">
+            <h3>Datos del Contribuyente a Evaluar</h3>
+            <form id="aiAnalysisForm">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="aiName">Razón Social / Nombre</label>
+                  <input type="text" id="aiName" required placeholder="Ej. Comercial Andina S.R.L." />
+                </div>
+                <div class="form-group">
+                  <label for="aiNit">NIT</label>
+                  <input type="text" id="aiNit" required placeholder="Ej. 1029384015" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="aiDueDate">Fecha de Vencimiento</label>
+                  <input type="date" id="aiDueDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="aiDaysLeft">Días hasta Vencimiento</label>
+                  <input type="number" id="aiDaysLeft" value="2" min="-30" max="31" required />
+                  <small class="field-hint">Valores negativos indican días de atraso.</small>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="aiRcv">Estado RCV</label>
+                  <select id="aiRcv">
+                    <option value="Presentado">Presentado</option>
+                    <option value="Pendiente" selected>Pendiente</option>
+                    <option value="Observado">Observado</option>
+                    <option value="Vencido">Vencido</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="aiF200">Formulario 200 (IVA)</label>
+                  <select id="aiF200">
+                    <option value="Presentado">Presentado</option>
+                    <option value="Pendiente" selected>Pendiente</option>
+                    <option value="En Revisión">En Revisión</option>
+                    <option value="Vencido">Vencido</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="aiF400">Formulario 400 (IT)</label>
+                  <select id="aiF400">
+                    <option value="Presentado">Presentado</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En Revisión">En Revisión</option>
+                    <option value="Vencido">Vencido</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="aiObligation">Obligación a Evaluar / Enviar a Make</label>
+                <select id="aiObligation" required>
+                  <option value="Formulario 200">Formulario 200 (IVA)</option>
+                  <option value="Formulario 400">Formulario 400 (IT)</option>
+                </select>
+                <small class="field-hint" id="aiObligationHint">Se transmitirá el estado seleccionado en Formulario 200 (IVA).</small>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="aiSales">Ventas Facturadas (Bs)</label>
+                  <input type="number" id="aiSales" min="0" step="100" value="85000" placeholder="0" />
+                </div>
+                <div class="form-group">
+                  <label for="aiPurchases">Compras con Factura (Bs)</label>
+                  <input type="number" id="aiPurchases" min="0" step="100" value="42000" placeholder="0" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="aiNotes">Situación / Observaciones Adicionales</label>
+                <textarea id="aiNotes" rows="3" placeholder="Ej. Se detectaron 3 facturas de compras sin respaldo bancario o cierre próximo sin envío de RCV..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="btnRunAi">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                  Analizar Situación con IA
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Resultado del análisis -->
+          <div class="card ai-result-card" id="aiResultCard">
+            <div class="ai-placeholder" id="aiPlaceholder">
+              <div class="ai-orb" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+              </div>
+              <h3>Motor de Análisis Tributario IA</h3>
+              <p>
+                Ingrese los datos del contribuyente o seleccione un caso de ejemplo para evaluar el nivel de prioridad (<strong>ALTA</strong>, <strong>MEDIA</strong> o <strong>BAJA</strong>), obtener observaciones técnicas y recomendaciones preventivas.
+              </p>
+            </div>
+
+            <div class="ai-output hidden" id="aiOutput" aria-live="polite">
+              <div class="ai-output-header">
+                <div>
+                  <span class="ai-taxpayer-tag" id="outTaxpayerTitle">Contribuyente</span>
+                  <h3 id="outResultHeadline">Resultado del Diagnóstico</h3>
+                </div>
+                <div class="priority-pill-lg" id="outPriorityBadge">ALTA</div>
+              </div>
+
+              <div class="risk-meter-box">
+                <div class="risk-meter-top">
+                  <span>Índice de Riesgo Tributario</span>
+                  <strong id="outRiskScore">0 / 100</strong>
+                </div>
+                <div class="risk-track">
+                  <div class="risk-fill" id="outRiskBar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="ai-block">
+                <h4>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  Observaciones Detectadas
+                </h4>
+                <ul class="ai-list" id="outObservations"></ul>
+              </div>
+
+              <div class="ai-block">
+                <h4>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  Recomendaciones de Acción
+                </h4>
+                <ul class="ai-list ai-list-check" id="outRecommendations"></ul>
+              </div>
+
+              <div class="ai-output-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCopyReport">
+                  Copiar Informe
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="btnSendToWebhook">
+                  Enviar Registro a Make
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-output hidden" id="aiMakeReceipt" aria-live="polite">
+              <div class="ai-output-header">
+                <div>
+                  <span class="ai-taxpayer-tag" id="makeReceiptTaxpayer">Contribuyente</span>
+                  <h3 id="makeReceiptTitle">Envío recibido por Make</h3>
+                </div>
+                <div class="priority-pill-lg prio-BAJA" id="makeReceiptBadge">ACCEPTED</div>
+              </div>
+
+              <div class="risk-meter-box">
+                <p id="makeReceiptMessage" style="margin:0; font-size:0.88rem; color:var(--text-main);"></p>
+              </div>
+
+              <div class="ai-block">
+                <h4>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  Campos Transmitidos al Webhook de Make
+                </h4>
+                <ul class="ai-list ai-list-check" id="makeReceiptFields"></ul>
+              </div>
+
+              <div class="ai-output-footer">
+                <button type="button" class="btn btn-outline-primary btn-sm" id="btnResendMake">
+                  Reenviar a Make
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial reciente de análisis -->
+        <div class="card history-card" id="aiHistoryCard">
+          <div class="card-header">
+            <h3>Historial Reciente de Evaluaciones IA</h3>
+            <span class="badge badge-sky" id="historyCountBadge">0 evaluaciones</span>
+          </div>
+          <div class="history-list" id="aiHistoryList">
+            <p class="empty-history">Aún no se han ejecutado análisis en esta sesión.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Sistema de Gestión Tributaria Inteligente</strong>
+        <p>Plataforma de demostración académica · Automatización en Make e Inteligencia Artificial</p>
+      </div>
+      <div class="footer-meta">
+        <span>RCV · Formulario 200 IVA · Formulario 400 IT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Agregar Contribuyente -->
+  <div class="modal-backdrop hidden" id="modalTaxpayer" role="dialog" aria-modal="true" aria-labelledby="modalTaxpayerTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTaxpayerTitle">Registrar Nuevo Contribuyente</h3>
+        <button type="button" class="modal-close" data-close-modal="modalTaxpayer" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formNewTaxpayer" class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newNit">NIT</label>
+            <input type="text" id="newNit" required placeholder="Ej. 3849201014" />
+          </div>
+          <div class="form-group">
+            <label for="newRegime">Régimen / Rubro</label>
+            <select id="newRegime">
+              <option value="Régimen General - Comercio">Régimen General - Comercio</option>
+              <option value="Régimen General - Servicios">Régimen General - Servicios</option>
+              <option value="Régimen General - Industria">Régimen General - Industria</option>
+              <option value="Profesional Independiente">Profesional Independiente</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="newName">Razón Social / Nombre Completo</label>
+          <input type="text" id="newName" required placeholder="Ej. Importadora Horizonte S.R.L." />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newDueDate">Fecha de Vencimiento</label>
+            <input type="date" id="newDueDate" required />
+          </div>
+          <div class="form-group">
+            <label for="newRcv">Estado RCV</label>
+            <select id="newRcv">
+              <option value="Presentado">Presentado</option>
+              <option value="Pendiente" selected>Pendiente</option>
+              <option value="Observado">Observado</option>
+              <option value="Vencido">Vencido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newF200">Formulario 200 (IVA)</label>
+            <select id="newF200">
+              <option value="Presentado">Presentado</option>
+              <option value="Pendiente" selected>Pendiente</option>
+              <option value="En Revisión">En Revisión</option>
+              <option value="Vencido">Vencido</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newF400">Formulario 400 (IT)</label>
+            <select id="newF400">
+              <option value="Presentado">Presentado</option>
+              <option value="Pendiente" selected>Pendiente</option>
+              <option value="En Revisión">En Revisión</option>
+              <option value="Vencido">Vencido</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modalTaxpayer">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Contribuyente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Configuración Webhook de Make -->
+  <div class="modal-backdrop hidden" id="modalMake" role="dialog" aria-modal="true" aria-labelledby="modalMakeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalMakeTitle">Conexión con Escenarios Make</h3>
+        <button type="button" class="modal-close" data-close-modal="modalMake" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formMakeConfig" class="modal-body">
+        <p class="modal-intro">
+          Por defecto, la plataforma opera en <strong>Modo Simulación Académica</strong>. Si desea conectar un escenario real de Make durante su presentación, ingrese las URLs de sus Webhooks (opcional).
+        </p>
+        <div class="form-group">
+          <label for="webhookFlow1">Webhook Automatización 1 (Alertas de Vencimiento)</label>
+          <input type="url" id="webhookFlow1" placeholder="https://hook.us1.make.com/..." />
+        </div>
+        <div class="form-group">
+          <label for="webhookFlow2">Webhook Automatización 2 (Análisis IA)</label>
+          <input type="url" id="webhookFlow2" placeholder="https://hook.us1.make.com/..." />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btnClearWebhooks">Usar Solo Simulación</button>
+          <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
